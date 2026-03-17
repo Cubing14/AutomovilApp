@@ -1,7 +1,9 @@
 package view;
 
 import javax.swing.*;
+import java.awt.Image;
 import java.awt.*;
+
 
 public class VentanaPrincipal extends JFrame {
 
@@ -19,7 +21,15 @@ public class VentanaPrincipal extends JFrame {
         JPanel panelCentral = new JPanel();
         panelCentral.setLayout(new BoxLayout(panelCentral, BoxLayout.Y_AXIS));
         panelCentral.setBackground(new Color(240, 248, 255));
-        panelCentral.setBorder(BorderFactory.createEmptyBorder(60, 40, 40, 40));
+        panelCentral.setBorder(BorderFactory.createEmptyBorder(30, 40, 40, 40));
+
+        // Logo en la parte superior
+        // Escalar el logo a 180x80 px
+        ImageIcon iconLogo = new ImageIcon("img/Consesionaria.png");
+        Image imgLogo = iconLogo.getImage().getScaledInstance(180, 80, Image.SCALE_SMOOTH);
+        JLabel lblLogo = new JLabel(new ImageIcon(imgLogo));
+        lblLogo.setAlignmentX(CENTER_ALIGNMENT);
+        panelCentral.add(lblLogo);
 
         JLabel lblTitulo = new JLabel("Sistema de Gestión de Automóviles", SwingConstants.CENTER);
         lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 32));

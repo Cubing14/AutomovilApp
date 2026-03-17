@@ -5,6 +5,7 @@ import controller.BateriaController;
 import model.AutomovilElectrico;
 import model.Bateria;
 import javax.swing.*;
+import java.awt.Image;
 import java.awt.*;
 import java.util.List;
 
@@ -20,6 +21,16 @@ public class VentanaAdicionarElectrico extends JFrame {
     private void initComponents() {
         setTitle("Adicionar Automóvil Eléctrico");
         setSize(420, 480); setLocationRelativeTo(null); setResizable(false);
+        setLayout(new BorderLayout());
+
+        // Imagen de auto eléctrico en la parte superior
+        // Escalar el ícono a 120x120 px
+        ImageIcon iconElectrico = new ImageIcon("img/AutoElectrico.png");
+        Image imgElectrico = iconElectrico.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+        JLabel lblIcono = new JLabel(new ImageIcon(imgElectrico));
+        lblIcono.setHorizontalAlignment(JLabel.CENTER);
+        add(lblIcono, BorderLayout.NORTH);
+
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(15,20,15,20));
         GridBagConstraints gbc = new GridBagConstraints();
@@ -38,7 +49,7 @@ public class VentanaAdicionarElectrico extends JFrame {
         JPanel panelBtns = new JPanel(new FlowLayout(FlowLayout.CENTER,10,5));
         panelBtns.add(btnGuardar); panelBtns.add(btnLimpiar);
         gbc.gridx=0; gbc.gridy=labels.length; gbc.gridwidth=2; panel.add(panelBtns, gbc);
-        add(panel);
+        add(panel, BorderLayout.CENTER);
     }
 
     private void cargarBaterias() {
