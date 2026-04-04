@@ -4,44 +4,56 @@ import controller.AutomovilGasolinaController;
 import model.AutomovilGasolina;
 import javax.swing.*;
 import java.awt.*;
+import javax.swing.table.DefaultTableModel;
 
 public class VentanaBuscarGasolina extends JFrame {
     private final AutomovilGasolinaController controladorGas = new AutomovilGasolinaController();
     private JTextField txtId;
-    private JTextArea txtResultado;
+    private JTable tabla;
+    private DefaultTableModel modelo;
 
     public VentanaBuscarGasolina() { initComponents(); }
 
     private void initComponents() {
-        setTitle("Buscar Automóvil a Gasolina"); setSize(420,380); setLocationRelativeTo(null); setResizable(false);
-        JPanel panel = new JPanel(new BorderLayout(10,10));
-        panel.setBorder(BorderFactory.createEmptyBorder(15,15,15,15));
+        setTitle("Buscar Automóvil a Gasolina");
+        setSize(820, 420);
+        setLocationRelativeTo(null);
+        String[] columnas = {"ID", "Marca", "Modelo", "Año", "Color", "Precio", "Cilindraje", "Combustible", "Transmisión"};
+        modelo = new DefaultTableModel(columnas, 0) {
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tabla = new JTable(modelo);
+        tabla.setRowHeight(22);
+        tabla.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        JScrollPane scrollPane = new JScrollPane(tabla);
         JPanel panelBusqueda = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        panelBusqueda.add(new JLabel("ID a buscar:")); txtId = new JTextField(15);
+        panelBusqueda.add(new JLabel("ID a buscar:"));
+        txtId = new JTextField(15);
         JButton btnBuscar = new JButton("Buscar");
-        btnBuscar.setBackground(new Color(150,50,0)); btnBuscar.setForeground(Color.WHITE);
-        btnBuscar.addActionListener(e->buscar());
-        panelBusqueda.add(txtId); panelBusqueda.add(btnBuscar);
-        txtResultado = new JTextArea(11,35); txtResultado.setEditable(false);
-        txtResultado.setFont(new Font("Monospaced",Font.PLAIN,13));
-        txtResultado.setBorder(BorderFactory.createEtchedBorder());
-        panel.add(panelBusqueda, BorderLayout.NORTH);
-        panel.add(new JScrollPane(txtResultado), BorderLayout.CENTER);
-        add(panel);
+        btnBuscar.addActionListener(e -> buscar());
+        panelBusqueda.add(txtId);
+        panelBusqueda.add(btnBuscar);
+        add(panelBusqueda, BorderLayout.NORTH);
+        add(scrollPane, BorderLayout.CENTER);
     }
 
     private void buscar() {
+        modelo.setRowCount(0);
         String id = txtId.getText().trim();
-        if (id.isEmpty()) { JOptionPane.showMessageDialog(this,"Ingrese un ID."); return; }
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingrese un ID.");
+            return;
+        }
         AutomovilGasolina ag = controladorGas.buscar(id);
-        if (ag==null) { txtResultado.setText("No se encontró ningún automóvil con ID: "+id); return; }
-        txtResultado.setText("ID:           "+ag.getId()+"\nMarca:        "+ag.getMarca()+"\nModelo:       "+ag.getModelo()+
-            "\nAño:          "+ag.getAnio()+"\nColor:        "+ag.getColor()+
-            "\nPrecio:       $"+String.format("%,.0f",ag.getPrecio())+
-            "\nConsumo:      "+ag.getConsumoLitrosPor100Km()+" L/100km"+
-            "\nTanque:       "+ag.getCapacidadTanqueLitros()+" L"+
-            "\nCilindraje:   "+ag.getCilindraje()+" cc"+
-            "\nCombustible:  "+ag.getTipoCombustible()+
-            "\n"+ag.getDescripcionCalculo());
+        if (ag == null) {
+            JOptionPane.showMessageDialog(this, "No se encontró ningún automóvil con ID: " + id);
+            return;
+        }
+        modelo.addRow(new Object[]{
+            ag.getId(), ag.getMarca(), ag.getModelo(), ag.getAnio(), ag.getColor(),
+            ag.getPrecio(), ag.getCilindraje(), ag.getTipoCombustible(), ag.getTransmision()
+        });
     }
 }
